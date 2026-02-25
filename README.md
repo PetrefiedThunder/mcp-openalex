@@ -1,24 +1,31 @@
 # mcp-openalex
 
-MCP server for [OpenAlex](https://openalex.org) — open catalog of 250M+ academic works, authors, institutions, and topics. No API key required.
+Search 250M+ academic works, authors, institutions, and concepts via OpenAlex.
+
+> **Free API** — No API key required.
 
 ## Tools
 
 | Tool | Description |
 |------|-------------|
-| `search_works` | Search papers with filters (year, OA status, type), sorting |
-| `get_work` | Get details by OpenAlex ID or DOI |
-| `search_authors` | Find researchers with h-index, citation counts |
-| `search_institutions` | Search universities and research orgs |
-| `search_topics` | Browse research topics and concepts |
+| `search_works` | Search academic papers/works across 250M+ records in OpenAlex. |
+| `get_work` | Get detailed metadata for a specific work by OpenAlex ID or DOI. |
+| `search_authors` | Search for academic authors. |
+| `search_institutions` | Search for academic/research institutions. |
+| `search_topics` | Search for research topics/concepts in OpenAlex. |
 
-## Install
+## Installation
 
 ```bash
-npm install && npm run build
+git clone https://github.com/PetrefiedThunder/mcp-openalex.git
+cd mcp-openalex
+npm install
+npm run build
 ```
 
 ## Usage with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
 
 ```json
 {
@@ -31,9 +38,11 @@ npm install && npm run build
 }
 ```
 
-## No API Key Required
+## Usage with npx
 
-Uses the polite pool (with mailto) for higher rate limits.
+```bash
+npx mcp-openalex
+```
 
 ## License
 
