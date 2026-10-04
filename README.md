@@ -47,3 +47,9 @@ npx mcp-openalex
 ## License
 
 MIT
+
+## Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CONTACT_EMAIL` | `amw-dogfood@agentmail.to` | Contact address sent to the upstream API. OpenAlex uses the `mailto` parameter / User-Agent contact to place requests in its "polite" pool. Set it to an address you monitor. |

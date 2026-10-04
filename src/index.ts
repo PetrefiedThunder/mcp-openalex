@@ -5,7 +5,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const BASE = "https://api.openalex.org";
-const USER_AGENT = "mcp-openalex/1.0.0 (mailto:chris.sellers01@gmail.com)";
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "amw-dogfood@agentmail.to";
+const USER_AGENT = `mcp-openalex/1.0.0 (mailto:${CONTACT_EMAIL})`;
 const RATE_LIMIT_MS = 200; // 10 req/s for polite pool
 
 let lastRequestTime = 0;
@@ -19,7 +20,7 @@ async function rateLimitedFetch(url: string): Promise<any> {
   lastRequestTime = Date.now();
 
   const separator = url.includes("?") ? "&" : "?";
-  const fullUrl = `${url}${separator}mailto=chris.sellers01@gmail.com`;
+  const fullUrl = `${url}${separator}mailto=${encodeURIComponent(CONTACT_EMAIL)}`;
 
   const res = await fetch(fullUrl, { headers: { "User-Agent": USER_AGENT } });
   if (!res.ok) throw new Error(`OpenAlex error: ${res.status}`);

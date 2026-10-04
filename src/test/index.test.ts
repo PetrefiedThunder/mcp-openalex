@@ -25,7 +25,7 @@ describe("mcp-openalex", () => {
 
   it("should include mailto for polite pool", () => {
     const url = "https://api.openalex.org/works?search=test";
-    const full = `${url}&mailto=chris.sellers01@gmail.com`;
+    const full = `${url}&mailto=amw-dogfood@agentmail.to`;
     expect(full).toContain("mailto=");
   });
 
